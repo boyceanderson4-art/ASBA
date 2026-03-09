@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ASBA League</title>
+<style>
+body{font-family:Arial,sans-serif;margin:20px;}
+select,table{margin-top:20px;}
+table{border-collapse:collapse;width:100%;}
+th,td{border:1px solid #999;padding:5px;text-align:center;}
+th{background:#ddd;}
+</style>
+</head>
+<body>
+<h1>Alaska State Basketball Association (ASBA)</h1>
+<label for="teamSelect">Select a Team:</label>
+<select id="teamSelect" onchange="showTeam()">
+  <option value="">--Select a Team--</option>
+</select>
+<table id="rosterTable" style="display:none">
+<thead>
+<tr>
+<th>Name</th><th>Position</th><th>Age</th><th>Height</th><th>Weight</th><th>Wingspan</th><th>Standing V</th><th>Running V</th><th>Standing Reach</th><th>Relation</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<script>
+let teams = [];
+fetch('asba_teams.json')
+  .then(response => response.json())
+  .then(data => {
+    teams = data;
+    const select = document.getElementById('teamSelect');
+    teams.forEach((t,i)=>select.innerHTML+=`<option value="${i}">${t.teamName}</option>`);
+  });
+
+function showTeam(){
+  const idx = document.getElementById('teamSelect').value;
+  const table = document.getElementById('rosterTable');
+  const tbody = table.querySelector('tbody');
+  tbody.innerHTML = "";
+  if(idx === "") { table.style.display="none"; return; }
+  table.style.display="table";
+  const team = teams[idx];
+  team.players.forEach(p=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${p.name}</td><td>${p.position}</td><td>${p.age}</td><td>${p.height}</td><td>${p.weight}</td><td>${p.wingspan}</td><td>${p.standingVertical}</td><td>${p.runningVertical}</td><td>${p.standingReach}</td><td>${p.relation}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+</script>
+</body>
+</html>[
+  {
+    "teamName":"Bristol Bay Bayrunners",
+    "coach":"Dalton James Rivers (uncle of Raheem Santiago)",
+    "players":[
+      {"name":"Tyrell Marcus Benson","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Kael Antonio Moreno","position":"G","age":19,"height":"5'11\"","weight":185,"wingspan":"6'1\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":""},
+      ...
+      {"name":"Elias Jonathan Thornton","position":"F","age":25,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""}
+    ]
+  },
+  ...
+  {
+    "teamName":"Last Team Name",
+    "coach":"Coach Name",
+    "players":[ ... ]
+  }
+]
